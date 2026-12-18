@@ -3,15 +3,444 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dinesh Bayyoju | Full-Stack & AI Developer</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Dinesh Bhairoju | Full-Stack & AI Developer</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(255, 255, 255, 0.05);
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
+      --primary: #6366f1;
+      --accent: #06b6d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, 92%);
+      padding: 14px 28px;
+      border-radius: 99px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 10px 22px;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .gradient-text {
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .typing-line {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 600;
+      margin-top: 14px;
+      color: var(--accent);
+    }
+
+    .cursor {
+      display: inline-block;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 18px auto 34px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 90px 20px;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      text-align: center;
+      margin-bottom: 44px;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      padding: 30px;
+      border-radius: 22px;
+      transition: transform 0.15s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .skill-pill {
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-weight: 600;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-4px) scale(1.05);
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.25);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      padding: 26px;
+      border-radius: 20px;
+      border-left: 4px solid var(--primary);
+      transition: transform 0.15s ease;
+    }
+
+    .year {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .company {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chatbot-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+    }
+
+    .chat-fab {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+      transition: transform 0.3s;
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.1) rotate(8deg);
+    }
+
+    .chat-window {
+      position: absolute;
+      bottom: 76px;
+      right: 0;
+      width: min(370px, 90vw);
+      height: 460px;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: rgba(12, 18, 34, 0.92);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-window.hidden {
+      display: none;
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      background: rgba(99, 102, 241, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-header small {
+      display: block;
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.08);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 10px;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 10px 16px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--accent);
+    }
+
+    .chat-input-area button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .chat-input-area button:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+      .navbar nav {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
   <div class="cursor-glow" id="cursor-glow"></div>
 
-  <!-- Navigation -->
   <header class="navbar glass">
     <div class="logo">DINESH<span>.DEV</span></div>
     <nav>
@@ -23,14 +452,13 @@
     <button class="btn-primary" onclick="toggleChat()">AI Assistant</button>
   </header>
 
-  <!-- Hero Section -->
   <section id="home" class="hero reveal">
     <div class="hero-content">
-      <span class="badge">✨ Full-Stack & AI Developer</span>
-      <h1 class="gradient-text">Hi, I'm Dinesh Bayyoju</h1>
+      <span class="badge">📍 Hyderabad, Telangana | Currently at Accenture</span>
+      <h1 class="gradient-text">Hi, I'm Dinesh Bhairoju</h1>
       <p class="typing-line">I build <span id="typing-text"></span><span class="cursor">|</span></p>
       <p class="subtitle">
-        Crafting modern web applications, advanced interactive animations, and intelligent AI-driven experiences.
+        Based in Hyderabad, Telangana and currently working at Accenture. Crafting modern web applications, advanced interactive animations, and intelligent AI-driven experiences.
       </p>
       <div class="hero-buttons">
         <a href="#experience" class="btn-primary">View Experience</a>
@@ -39,7 +467,6 @@
     </div>
   </section>
 
-  <!-- Education Section -->
   <section id="education" class="section reveal">
     <h2 class="section-title">Education</h2>
     <div class="cards-grid">
@@ -58,7 +485,6 @@
     </div>
   </section>
 
-  <!-- Skills Section -->
   <section id="skills" class="section reveal">
     <h2 class="section-title">Technical Skills</h2>
     <div class="skills-container">
@@ -73,26 +499,24 @@
     </div>
   </section>
 
-  <!-- Experience Section -->
   <section id="experience" class="section reveal">
     <h2 class="section-title">Work Experience</h2>
     <div class="timeline">
       <div class="timeline-item glass tilt-card">
-        <span class="year">2024 - Present</span>
-        <h3>Full-Stack Web & AI Developer</h3>
-        <p class="company">TechNova Solutions</p>
-        <p>Building interactive web applications with React, Node.js, and OpenAI API integrations.</p>
+        <span class="year">Present</span>
+        <h3>Web & AI Developer</h3>
+        <p class="company">Accenture — Hyderabad, Telangana</p>
+        <p>Working at Accenture building modern web applications, interactive UI systems, and AI-powered solutions.</p>
       </div>
       <div class="timeline-item glass tilt-card">
-        <span class="year">2023 - 2024</span>
-        <h3>Frontend Developer Intern</h3>
-        <p class="company">Creative Pixel Studio</p>
-        <p>Developed responsive UI systems, fluid CSS/JS animations, and optimized web performance.</p>
+        <span class="year">Previous</span>
+        <h3>Frontend Developer</h3>
+        <p class="company">Hyderabad, Telangana</p>
+        <p>Developed responsive web interfaces, fluid CSS/JS animations, and optimized web performance.</p>
       </div>
     </div>
   </section>
 
-  <!-- Floating AI Chatbot -->
   <div class="chatbot-wrapper">
     <button class="chat-fab" onclick="toggleChat()" aria-label="Open AI Chat">🤖</button>
     <div class="chat-window glass hidden" id="chat-window">
@@ -105,16 +529,259 @@
       </div>
       <div class="chat-messages" id="chat-messages">
         <div class="msg bot">
-          Hi! Ask me anything about Dinesh Bayyoju — his <b>name</b>, <b>school</b>, <b>college</b>, <b>experience</b>, <b>years</b>, or <b>skills</b>.
+          Hi! Ask me anything about Dinesh Bhairoju — his <b>name</b>, <b>location</b>, <b>company</b>, <b>school</b>, <b>college</b>, <b>experience</b>, or <b>skills</b>.
         </div>
       </div>
       <form class="chat-input-area" id="chat-form">
-        <input type="text" id="chat-input" placeholder="Ask about skills, school, experience..." autocomplete="off" required />
+        <input type="text" id="chat-input" placeholder="Ask about Dinesh, Accenture, skills..." autocomplete="off" required />
         <button type="submit" aria-label="Send">➤</button>
       </form>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const PORTFOLIO_PROFILE = {
+      name: "Dinesh Bhairoju",
+      location: "Hyderabad, Telangana",
+      currentCompany: "Accenture",
+      role: "Web & AI Developer at Accenture",
+      school: "St. Ann's High School (2016 - 2018, SSC / 10th Standard)",
+      college: "B.Tech in Computer Science & Engineering, JNTUH (2020 - 2024)",
+      experience: "Currently working at Accenture in Hyderabad, Telangana, building modern web applications and AI-powered solutions.",
+      skills: [
+        "HTML5 & CSS3",
+        "JavaScript (ES6+)",
+        "React & Next.js",
+        "Node.js & Express",
+        "OpenAI API & LLMs",
+        "Canvas & Web Animations",
+        "Python & FastAPI",
+        "MongoDB & PostgreSQL"
+      ]
+    };
+
+    const OPENAI_API_KEY = "";
+
+    // Typing Animation
+    const phrases = [
+      "Full-Stack Web Apps.",
+      "OpenAI Powered Chatbots.",
+      "Interactive 3D Animations.",
+      "Modern UI Experiences."
+    ];
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
+    const typingEl = document.getElementById("typing-text");
+
+    function typeEffect() {
+      const current = phrases[phraseIdx];
+      typingEl.textContent = isDeleting
+        ? current.substring(0, charIdx - 1)
+        : current.substring(0, charIdx + 1);
+      charIdx += isDeleting ? -1 : 1;
+
+      let speed = isDeleting ? 45 : 85;
+      if (!isDeleting && charIdx === current.length) {
+        speed = 1600;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        speed = 400;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // Cursor Glow & 3D Tilt
+    const cursorGlow = document.getElementById("cursor-glow");
+    window.addEventListener("mousemove", (e) => {
+      cursorGlow.style.left = `${e.clientX}px`;
+      cursorGlow.style.top = `${e.clientY}px`;
+    });
+
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("active");
+        });
+      },
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Particle Canvas
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 130 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.7;
+        this.vy = (Math.random() - 0.5) * 0.7;
+        this.size = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        if (mouse.x !== null) {
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < mouse.radius) {
+            this.x += (dx / dist) * 1.5;
+            this.y += (dy / dist) * 1.5;
+          }
+        }
+      }
+      draw() {
+        ctx.fillStyle = "rgba(56, 189, 248, 0.75)";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 14000));
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+    }
+    initParticles();
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(99, 102, 241, ${1 - dist / 120})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Chatbot
+    const chatWindow = document.getElementById("chat-window");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+    const chatMessages = document.getElementById("chat-messages");
+
+    function toggleChat() {
+      chatWindow.classList.toggle("hidden");
+      if (!chatWindow.classList.contains("hidden")) chatInput.focus();
+    }
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function getLocalReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes("name") || q.includes("who are you")) {
+        return `My name is ${PORTFOLIO_PROFILE.name}, from ${PORTFOLIO_PROFILE.location}, currently working at ${PORTFOLIO_PROFILE.currentCompany}.`;
+      }
+      if (q.includes("where") || q.includes("from") || q.includes("location") || q.includes("city") || q.includes("hyderabad")) {
+        return `I am from ${PORTFOLIO_PROFILE.location}.`;
+      }
+      if (q.includes("company") || q.includes("accenture") || q.includes("work") || q.includes("job") || q.includes("experience")) {
+        return PORTFOLIO_PROFILE.experience;
+      }
+      if (q.includes("school")) {
+        return `School: ${PORTFOLIO_PROFILE.school}.`;
+      }
+      if (q.includes("college") || q.includes("degree") || q.includes("education")) {
+        return `College: ${PORTFOLIO_PROFILE.college}.`;
+      }
+      if (q.includes("skill") || q.includes("tech") || q.includes("stack")) {
+        return `Skills: ${PORTFOLIO_PROFILE.skills.join(", ")}.`;
+      }
+      return `I'm ${PORTFOLIO_PROFILE.name}'s portfolio assistant! Ask me about my name, location (Hyderabad, Telangana), current company (Accenture), education, experience, or skills.`;
+    }
+
+    async function getAIReply(userText) {
+      if (!OPENAI_API_KEY) return getLocalReply(userText);
+      try {
+        const response = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${OPENAI_API_KEY}`
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [
+              {
+                role: "system",
+                content: `You are the portfolio AI assistant for ${PORTFOLIO_PROFILE.name}. Answer concisely in English using ONLY these details: ${JSON.stringify(PORTFOLIO_PROFILE)}.`
+              },
+              { role: "user", content: userText }
+            ]
+          })
+        });
+        if (!response.ok) throw new Error("API request failed");
+        const data = await response.json();
+        return data.choices[0].message.content.trim();
+      } catch (err) {
+        return getLocalReply(userText);
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const userText = chatInput.value.trim();
+      if (!userText) return;
+      appendMessage(userText, "user");
+      chatInput.value = "";
+      const loadingMsg = appendMessage("Thinking...", "bot");
+      const reply = await getAIReply(userText);
+      loadingMsg.textContent = reply;
+    });
+  </script>
 </body>
 </html>
