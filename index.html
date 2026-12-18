@@ -1,107 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Your Name | Portfolio</title>
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    body {
-      background: #0f172a;
-      color: white;
-      scroll-behavior: smooth;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinesh | Creative Developer & AI Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor-glow" id="cursor-glow"></div>
 
-  <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full bg-black/50 backdrop-blur p-4 flex justify-between">
-    <h1 class="text-cyan-400 font-bold">YourName</h1>
-    <div class="space-x-4">
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+  <header class="navbar glass">
+    <div class="logo">DINESH<span>.DEV</span></div>
+    <nav>
+      <a href="#home">హోమ్</a>
+      <a href="#about">వివరాలు</a>
+      <a href="#skills">నైపుణ్యాలు</a>
+      <a href="#experience">అనుభవం</a>
+    </nav>
+    <button class="btn-primary" onclick="toggleChat()">AI అసిస్టెంట్</button>
+  </header>
 
-  <!-- HERO -->
-  <section class="h-screen flex flex-col justify-center items-center text-center px-4">
-    <img src="profile.png" class="w-32 h-32 rounded-full border-4 border-cyan-400 mb-4"/>
-
-    <h1 class="text-4xl font-bold">Your Name</h1>
-    <p class="text-cyan-400 mt-2">Full Stack Developer</p>
-
-    <div class="mt-6 space-x-4">
-      <a href="#projects" class="bg-cyan-400 text-black px-4 py-2 rounded">Projects</a>
-      <a href="resume.pdf" download class="border border-cyan-400 px-4 py-2 rounded">Download Resume</a>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="p-10 text-center max-w-3xl mx-auto">
-    <h2 class="text-2xl text-cyan-400">About Me</h2>
-    <p class="mt-4 text-gray-300">
-      I am a passionate developer building modern and responsive websites.
-    </p>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="p-10 text-center">
-    <h2 class="text-2xl text-cyan-400">Skills</h2>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-      <div class="bg-white/10 p-4 rounded">HTML</div>
-      <div class="bg-white/10 p-4 rounded">CSS</div>
-      <div class="bg-white/10 p-4 rounded">JavaScript</div>
-      <div class="bg-white/10 p-4 rounded">React</div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="p-10 text-center">
-    <h2 class="text-2xl text-cyan-400">Projects</h2>
-    <div class="grid md:grid-cols-3 gap-6 mt-6">
-      
-      <div class="bg-white/10 p-4 rounded">
-        <h3 class="font-bold">Project 1</h3>
-        <p class="text-gray-400">Project description</p>
+  <section id="home" class="hero reveal">
+    <div class="hero-content">
+      <span class="badge">✨ Full-Stack & AI Developer</span>
+      <h1 class="gradient-text">నమస్కారం, నేను దినేష్</h1>
+      <p class="subtitle">ఆధునిక వెబ్ అప్లికేషన్లు, అడ్వాన్స్‌డ్ యానిమేషన్లు మరియు AI చాట్‌బాట్ సొల్యూషన్లను రూపొందిస్తాను.</p>
+      <div class="hero-buttons">
+        <a href="#experience" class="btn-primary">నా అనుభవం చూడండి</a>
+        <button class="btn-secondary" onclick="toggleChat()">చాట్‌బాట్‌తో మాట్లాడండి 💬</button>
       </div>
-
-      <div class="bg-white/10 p-4 rounded">
-        <h3 class="font-bold">Project 2</h3>
-        <p class="text-gray-400">Project description</p>
-      </div>
-
-      <div class="bg-white/10 p-4 rounded">
-        <h3 class="font-bold">Project 3</h3>
-        <p class="text-gray-400">Project description</p>
-      </div>
-
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="p-10 text-center">
-    <h2 class="text-2xl text-cyan-400">Contact</h2>
-    <form class="max-w-md mx-auto mt-6 flex flex-col gap-4">
-      <input type="text" placeholder="Name" class="p-2 bg-white/10 rounded"/>
-      <input type="email" placeholder="Email" class="p-2 bg-white/10 rounded"/>
-      <textarea placeholder="Message" class="p-2 bg-white/10 rounded"></textarea>
-      <button class="bg-cyan-400 text-black p-2 rounded">Send</button>
-    </form>
+  <section id="about" class="section reveal">
+    <h2 class="section-title">విద్య & నేపథ్యం</h2>
+    <div class="cards-grid">
+      <div class="card glass tilt-card">
+        <div class="card-icon">🏫</div>
+        <h3>స్కూల్ (School)</h3>
+        <p class="highlight">సెయింట్ ఆన్స్ హై స్కూల్ (St. Ann's High School)</p>
+        <p class="muted">2016 - 2018 | SSC / 10వ తరగతి</p>
+      </div>
+      <div class="card glass tilt-card">
+        <div class="card-icon">🎓</div>
+        <h3>కాలేజ్ (College)</h3>
+        <p class="highlight">B.Tech in Computer Science & Engineering</p>
+        <p class="muted">2020 - 2024 | జవహర్‌లాల్ నెహ్రూ టెక్నలాజికల్ యూనివర్సిటీ (JNTUH)</p>
+      </div>
+    </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="p-6 text-center bg-black/40 mt-10">
-    <p class="text-gray-400">© 2026 Your Name</p>
-    <div class="mt-2 space-x-4">
-      <a href="#">GitHub</a>
-      <a href="#">LinkedIn</a>
+  <section id="skills" class="section reveal">
+    <h2 class="section-title">సాంకేతిక నైపుణ్యాలు (Skills)</h2>
+    <div class="skills-container">
+      <div class="skill-pill glass">HTML5 & CSS3</div>
+      <div class="skill-pill glass">JavaScript (ES6+)</div>
+      <div class="skill-pill glass">React & Next.js</div>
+      <div class="skill-pill glass">Node.js & Express</div>
+      <div class="skill-pill glass">OpenAI API & LLMs</div>
+      <div class="skill-pill glass">GSAP / Canvas Animations</div>
+      <div class="skill-pill glass">Python & FastAPI</div>
+      <div class="skill-pill glass">MongoDB & PostgreSQL</div>
     </div>
-  </footer>
+  </section>
 
+  <section id="experience" class="section reveal">
+    <h2 class="section-title">పని అనుభవం (Experience)</h2>
+    <div class="timeline">
+      <div class="timeline-item glass">
+        <span class="year">2024 - ప్రస్తుతం</span>
+        <h3>Full-Stack Web & AI Developer</h3>
+        <p class="company">TechNova Solutions</p>
+        <p>React, Node.js మరియు OpenAI ఇంటిగ్రేషన్‌తో ఇంటరాక్టివ్ వెబ్ యాప్స్ అభివృద్ధి.</p>
+      </div>
+      <div class="timeline-item glass">
+        <span class="year">2023 - 2024</span>
+        <h3>Frontend Developer Intern</h3>
+        <p class="company">Creative Pixel Studio</p>
+        <p>రెస్పాన్సివ్ UI డిజైన్, CSS/JS యానిమేషన్లు మరియు వెబ్ పెర్ఫార్మెన్స్ ఆప్టిమైజేషన్.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="chatbot-wrapper">
+    <button class="chat-fab" onclick="toggleChat()" aria-label="Open Chat">🤖</button>
+    <div class="chat-window glass hidden" id="chat-window">
+      <div class="chat-header">
+        <div>
+          <strong>Dinesh AI Assistant</strong>
+          <small>OpenAI Powered</small>
+        </div>
+        <button class="close-btn" onclick="toggleChat()">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg bot">నమస్కారం! నా పేరు, స్కూల్, కాలేజ్, అనుభవం, సంవత్సరాలు లేదా నైపుణ్యాల గురించి ఏదైనా అడగండి.</div>
+      </div>
+      <form class="chat-input-area" id="chat-form">
+        <input type="text" id="chat-input" placeholder="మీ ప్రశ్న టైప్ చేయండి..." required />
+        <button type="submit">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
